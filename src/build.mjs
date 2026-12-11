@@ -78,24 +78,20 @@ function cta(meta) {
   if (meta.cta === false) return '';
   const c = {
     h: 'Ready when you are.',
-    p: 'No pressure and no pitch. Tell us about your leaders and what you want to change, and we’ll suggest where to start.',
+    p: 'No pressure, no pitch. Tell us about your leaders and we’ll suggest where to start.',
     label: 'Request a consultation',
     ...(meta.cta || {}),
   };
   const href = c.interest ? `contact.html?interest=${c.interest}` : 'contact.html';
   return `
-  <section class="cta" aria-labelledby="cta-h">
+  <section class="cta-photo" aria-labelledby="cta-h">
+    <img src="assets/img/photos/${c.photo || 'contact-hero-bg'}.jpg" alt="" loading="lazy">
     <div class="wrap">
-      <div class="cta-card dark">
-        <svg class="sig-mark" aria-hidden="true"><use href="#mark-light"/></svg>
-        <div>
-          <h2 id="cta-h">${c.h}</h2>
-          <p>${c.p}</p>
-        </div>
-        <div class="actions">
-          <a class="btn btn-primary" href="${href}">${c.label} ${arrow}</a>
-          <a class="btn btn-ghost" href="mailto:${EMAIL}">Email the team</a>
-        </div>
+      <h2 id="cta-h">${c.h}</h2>
+      <p>${c.p}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="${href}">${c.label} ${arrow}</a>
+        <a class="btn btn-ghost" href="mailto:${EMAIL}">Email the team</a>
       </div>
     </div>
   </section>`;
@@ -168,7 +164,7 @@ function page(meta, main) {
 <meta name="description" content="${esc(meta.description)}">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
-<meta name="theme-color" content="#F2EDE3">
+<meta name="theme-color" content="#F4F0E8">
 <link rel="canonical" href="${SITE}/${path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leading with Love">
@@ -180,7 +176,7 @@ function page(meta, main) {
 <link rel="icon" type="image/svg+xml" href="${favicon}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
 </head>
@@ -199,38 +195,6 @@ ${footer()}
 `;
 }
 
-// a leader and a team member joined by the three strands LMX research measures
-const diagram = `<div class="diagram">
-          <svg viewBox="28 62 504 276" role="img" aria-labelledby="dg-t">
-            <title id="dg-t">A leader and a team member, joined by three strands: trust, respect and mutual obligation.</title>
-            <g fill="none" stroke="#960A1E" stroke-width="2" stroke-linecap="round">
-              <path d="M178 168 C 245 72, 315 72, 382 168"/>
-              <path d="M192 200 L 368 200"/>
-              <path d="M178 232 C 245 328, 315 328, 382 232"/>
-            </g>
-            <g fill="#960A1E">
-              <circle cx="178" cy="168" r="4"/><circle cx="382" cy="168" r="4"/>
-              <circle cx="192" cy="200" r="4"/><circle cx="368" cy="200" r="4"/>
-              <circle cx="178" cy="232" r="4"/><circle cx="382" cy="232" r="4"/>
-            </g>
-            <g font-family="Instrument Sans, system-ui, sans-serif" font-size="15" font-weight="600" text-anchor="middle">
-              <rect x="243" y="83" width="74" height="32" rx="16" fill="#FBF9F5" stroke="rgba(14,26,51,.24)"/>
-              <text x="280" y="104" fill="#0E1A33">Trust</text>
-              <rect x="234" y="184" width="92" height="32" rx="16" fill="#FBF9F5" stroke="rgba(14,26,51,.24)"/>
-              <text x="280" y="205" fill="#0E1A33">Respect</text>
-              <rect x="200" y="281" width="160" height="32" rx="16" fill="#FBF9F5" stroke="rgba(14,26,51,.24)"/>
-              <text x="280" y="302" fill="#0E1A33">Mutual obligation</text>
-            </g>
-            <circle cx="112" cy="200" r="76" fill="#0A1A3F"/>
-            <circle cx="448" cy="200" r="76" fill="#E8E1D2" stroke="#032D88" stroke-width="1.5"/>
-            <g font-family="Instrument Serif, Georgia, serif" font-size="26" text-anchor="middle">
-              <text x="112" y="208" fill="#F3EEE4">Leader</text>
-              <text x="448" y="196" fill="#0E1A33">Team</text>
-              <text x="448" y="222" fill="#0E1A33">member</text>
-            </g>
-          </svg>
-        </div>`;
-
 const BOB = 'Dr. Robert “Navy Bob” Roncska';
 const portraitHero = `<figure class="portrait reveal rise" style="--d:2">
           <img src="assets/img/bob-portrait.jpg" width="880" height="880" alt="${BOB}, founder of Leading with Love" fetchpriority="high">
@@ -240,19 +204,17 @@ const portraitHero = `<figure class="portrait reveal rise" style="--d:2">
           </figcaption>
         </figure>`;
 
-const helpers = { arrow, out: out_, diagram };
+const helpers = { arrow, out: out_ };
 
 const fill = (body) => body
-  .replace(/\{\{diagram\}\}/g, diagram)
   .replace(/\{\{portrait-hero\}\}/g, portraitHero)
   .replace(/\{\{arrow\}\}/g, arrow)
   .replace(/\{\{out\}\}/g, out_)
   .replace(/\{\{email\}\}/g, EMAIL)
-  .replace(/\{\{sector-rows\}\}/g, () => industries.map((i) => {
+  .replace(/\{\{sector-tiles\}\}/g, () => industries.map((i) => {
     const href = i.slug === 'healthcare' ? 'healthcare.html' : `who-we-serve.html#${i.slug}`;
-    const tag = i.slug === 'healthcare' ? '<small>Focus</small>' : '';
     return `
-        <li><a class="row" href="${href}"><span class="row-name">${i.short || i.name}${tag}</span><span class="row-desc">${i.line}</span><span class="row-go" aria-hidden="true">${arrow}</span></a></li>`;
+        <a class="tile" href="${href}"><img src="assets/img/photos/${i.photo}.jpg" alt="" loading="lazy"><span class="tile-text"><strong>${i.short}</strong><span class="tile-go" aria-hidden="true">${arrow}</span></span></a>`;
   }).join(''));
 
 let count = 0;

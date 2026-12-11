@@ -29,7 +29,7 @@ Styles are in `assets/site.css` and behaviour (menu, contact form, the stat bars
 
 ## Look
 
-Warm cream ground, Instrument Serif headings with Instrument Sans text, navy `#0A1A3F` and the logo's red `#960A1E`. One pill button: red on cream, cream on navy.
+Bold and simple: warm cream ground, one typeface (Instrument Sans, bold headings), navy `#0A1A3F` and the logo's red `#960A1E`, and big photographs. The photos in `assets/img/photos` come from the old leadingwithlove.com (all but its home banner). One pill button: red on cream, cream on navy.
 
 ## Going live on leadingwithlove.com
 

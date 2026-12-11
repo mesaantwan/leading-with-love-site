@@ -4,6 +4,7 @@
 export const industries = [
   {
     slug: 'healthcare',
+    photo: 'healthcare-hero',
     short: 'Healthcare',
     name: 'Healthcare',
     navLine: 'High-reliability healthcare leadership',
@@ -40,6 +41,7 @@ export const industries = [
   },
   {
     slug: 'public-safety',
+    photo: 'law-enforcement-hero',
     short: 'Public safety',
     name: 'Public Safety',
     navLine: 'Trust-centered leadership development',
@@ -76,6 +78,7 @@ export const industries = [
   },
   {
     slug: 'business',
+    photo: 'business-hero',
     short: 'Business',
     name: 'Business Leaders',
     navLine: 'Purpose-driven leadership development',
@@ -114,6 +117,7 @@ export const industries = [
   },
   {
     slug: 'technology',
+    photo: 'technology-hero',
     short: 'Technology',
     name: 'Technology & Digital',
     navLine: 'High-reliability leadership for tech teams',
@@ -150,6 +154,7 @@ export const industries = [
   },
   {
     slug: 'government',
+    photo: 'government-hero',
     short: 'Government',
     name: 'Government & Public Sector',
     navLine: 'Leadership for public service',
@@ -186,6 +191,7 @@ export const industries = [
   },
   {
     slug: 'academic',
+    photo: 'academic-institutions-hero',
     short: 'Higher education',
     name: 'Academic Institutions',
     navLine: 'Leadership education for higher education',
@@ -222,72 +228,67 @@ export const industries = [
   },
 ];
 
-const card = (f, h) => `<article class="card offer is-linked">
-          <p class="eyebrow">${f.kind}</p>
-          <h3>${f.t}</h3>
-          <p>${f.d}</p>
-          ${f.list ? `<ul class="ticks">${f.list.map((l) => `<li>${l}</li>`).join('')}</ul>` : ''}
-          <div class="card-foot"><a class="text-link stretch" href="${f.href}">${f.link} ${h.arrow}</a></div>
-        </article>`;
+const programCard = (f, h) => `<a class="pcard" href="${f.href}">
+          <div class="pcard-body">
+            <p class="meta">${f.kind}</p>
+            <h3>${f.t}</h3>
+            <p>${f.d}</p>
+            <span class="text-link">${f.link} ${h.arrow}</span>
+          </div>
+        </a>`;
 
 // Healthcare, the main market, keeps a page of its own.
 export function renderHealthcare(i, h) {
   return `
   <section class="page-hero" data-enter aria-labelledby="page-h">
-    <div class="wrap page-hero-grid">
+    <div class="wrap feature">
       <div>
         <p class="eyebrow rise" style="--d:0">Healthcare</p>
         <h1 id="page-h" class="rise" style="--d:1">${i.h1}</h1>
         <p class="lede rise" style="--d:2">${i.lede}</p>
         <div class="actions rise" style="--d:3">
           <a class="btn btn-primary" href="contact.html">Request a consultation ${h.arrow}</a>
-          <a class="btn btn-ghost" href="#programs">See healthcare programs</a>
+          <a class="btn btn-ghost" href="#programs">See the programs</a>
         </div>
       </div>
-      <div class="sig-card rise" style="--d:3">
-        <svg class="sig-mark" aria-hidden="true"><use href="#mark-light"/></svg>
-        <p class="sig-quote">“Leadership that transforms healthcare starts with science, trust, and heart.”</p>
-        <ul class="sig-meta"><li>Navy Bob, founder of Leading with Love</li>${i.facts.map((f) => `<li>${f}</li>`).join('')}</ul>
-      </div>
+      <figure class="photo tall rise" style="--d:2"><img src="assets/img/photos/${i.photo}.jpg" alt="" fetchpriority="high"></figure>
     </div>
   </section>
 
   <section class="section tint" aria-labelledby="challenge-h">
     <div class="wrap">
-      <div class="s-head">
-        <p class="eyebrow">The challenge</p>
-        <h2 id="challenge-h">${i.challengeH}</h2>
-      </div>
-      <ol class="grid-4">
-        ${i.challenges.map((c, n) => `<li class="card"><span class="n">0${n + 1}</span><h3>${c.t}</h3><p>${c.d}</p></li>`).join('\n        ')}
+      <div class="s-head"><h2 id="challenge-h">${i.challengeH}</h2></div>
+      <ol class="points">
+        ${i.challenges.map((c, n) => `<li><span class="n">0${n + 1}</span><h3>${c.t}</h3><p>${c.d}</p></li>`).join('\n        ')}
       </ol>
     </div>
   </section>
 
   <section class="section" aria-labelledby="approach-h">
-    <div class="wrap split top">
+    <div class="wrap feature flip">
+      <figure class="photo"><img src="assets/img/photos/academy-healthcare.jpg" alt="" loading="lazy"></figure>
       <div>
-        <p class="eyebrow">Our approach</p>
         <h2 id="approach-h">${i.approachH}</h2>
-        <div class="prose">${i.approach.map((p) => `<p>${p}</p>`).join('')}</div>
-      </div>
-      <div>
-        <p class="list-label">What leaders and teams work on</p>
-        <ul class="points">
-          ${i.points.map((p) => `<li><h3>${p.t}</h3>${p.d ? `<p>${p.d}</p>` : ''}</li>`).join('\n          ')}
+        <p class="lede">Leading with Love brings High-Reliability Organizing to frontline clinicians, leaders and teams, drawing on the U.S. Nuclear Navy: more than 75 years without a major safety event.</p>
+        <ul class="names">
+          ${i.points.map((p) => `<li>${p.t}</li>`).join('\n          ')}
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="section dark" id="programs" aria-labelledby="formats-h">
+  <section class="section dark" aria-labelledby="quote-h">
     <div class="wrap">
-      <div class="s-head">
-        <p class="eyebrow">Programs</p>
-        <h2 id="formats-h">${i.formatsH}</h2>
-      </div>
-      <div class="grid-3">
-        ${i.formats.map((f) => card(f, h)).join('\n        ')}
+      <h2 id="quote-h" class="quote">“Leadership that transforms healthcare starts with science, trust, and heart.”</h2>
+      <p class="quote-by"><img src="assets/img/team/robert-roncska.jpg" alt="" loading="lazy"><span><strong>Navy Bob</strong>Founder, Leading with Love</span></p>
+    </div>
+  </section>
+
+  <section class="section tint" id="programs" aria-labelledby="formats-h">
+    <div class="wrap">
+      <div class="s-head"><h2 id="formats-h">${i.formatsH}</h2></div>
+      <div class="cards">
+        ${i.formats.map((f) => programCard(f, h)).join('\n        ')}
       </div>
     </div>
   </section>
@@ -298,12 +299,8 @@ export function renderHealthcare(i, h) {
       <div>
         <p class="eyebrow">The book</p>
         <h2 id="book-h">High Reliability Healthcare</h2>
-        <p class="sub">Applying the secrets of the Nuclear Navy to save patient lives.</p>
-        <div class="prose">
-          <p>Navy Bob wrote it with Dr. Jeffrey Kuhlman, MD, MPH, a retired Navy physician who was the longest-serving doctor supporting the White House, from 1997 to 2013, and now advises Leading with Love.</p>
-          <p>It takes the habits that keep the Nuclear Navy’s reactors safe, with sailors in their twenties at the controls, and shows clinical teams how to use them to prevent harm.</p>
-        </div>
-        <a class="text-link" href="books.html#high-reliability-healthcare">About the book ${h.arrow}</a>
+        <p class="sub">Applying the secrets of the Nuclear Navy to save patient lives. By Navy Bob and Dr. Jeffrey Kuhlman, MD, MPH.</p>
+        <a class="btn btn-ghost" href="books.html#high-reliability-healthcare">About the book ${h.arrow}</a>
       </div>
     </div>
   </section>`;
@@ -313,42 +310,32 @@ export function renderHealthcare(i, h) {
 export function renderSectors(list, h) {
   const hero = `
   <section class="page-hero" data-enter aria-labelledby="page-h">
-    <div class="wrap">
-      <p class="eyebrow rise" style="--d:0">Who we serve</p>
-      <h1 id="page-h" class="rise" style="--d:1">Leadership principles that cross <em>every field.</em></h1>
-      <p class="lede rise" style="--d:2">Trust, accountability and strong working relationships matter wherever the pressure is high. Healthcare has its own page. Here is how the same work fits five other fields.</p>
-      <nav class="jump rise" style="--d:3" aria-label="Fields on this page">
-        <a href="healthcare.html">Healthcare ${h.arrow}</a>
-        ${list.map((i) => `<a href="#${i.slug}">${i.short}</a>`).join('\n        ')}
-      </nav>
+    <div class="wrap feature">
+      <div>
+        <p class="eyebrow rise" style="--d:0">Who we serve</p>
+        <h1 id="page-h" class="rise" style="--d:1">Leadership that works in <em>every field.</em></h1>
+        <p class="lede rise" style="--d:2">Trust and accountability matter wherever the pressure is high.</p>
+        <nav class="jump rise" style="--d:3" aria-label="Fields">
+          <a href="healthcare.html">Healthcare ${h.arrow}</a>
+          ${list.map((i) => `<a href="#${i.slug}">${i.short}</a>`).join('\n          ')}
+        </nav>
+      </div>
+      <figure class="photo rise" style="--d:2"><img src="assets/img/photos/team-collaboration-bg.jpg" alt="" fetchpriority="high"></figure>
     </div>
   </section>`;
   const sections = list.map((i, n) => `
   <section class="section${n % 2 === 0 ? ' tint' : ''}" id="${i.slug}" aria-labelledby="${i.slug}-h">
-    <div class="wrap">
-      <div class="sector-head">
-        <div>
-          <p class="eyebrow">${i.short}</p>
-          <h2 id="${i.slug}-h">${i.h1}</h2>
-        </div>
+    <div class="wrap feature${n % 2 ? ' flip' : ''}">
+      <figure class="photo"><img src="assets/img/photos/${i.photo}.jpg" alt="" loading="lazy"></figure>
+      <div>
+        <p class="eyebrow">${i.short}</p>
+        <h2 id="${i.slug}-h">${i.h1}</h2>
         <p class="lede">${i.lede}</p>
-      </div>
-      <div class="sector-grid">
-        <div>
-          <p class="list-label">The challenge</p>
-          <ul class="challenges">
-            ${i.challenges.map((c) => `<li><h3>${c.t}</h3><p>${c.d}</p></li>`).join('\n            ')}
-          </ul>
-        </div>
-        <div>
-          <h3 class="sector-approach">${i.approachH}</h3>
-          <div class="prose"><p>${i.approach[0]}</p></div>
-          <ul class="points">
-            ${i.points.map((p) => `<li><h3>${p.t}</h3>${p.d ? `<p>${p.d}</p>` : ''}</li>`).join('\n            ')}
-          </ul>
-          <div class="formats">
-            ${i.formats.map((f) => `<a href="${f.href}">${f.t} ${h.arrow}</a>`).join('\n            ')}
-          </div>
+        <ul class="names">
+          ${i.points.map((p) => `<li>${p.t}</li>`).join('\n          ')}
+        </ul>
+        <div class="actions">
+          ${i.formats.map((f) => `<a class="text-link" href="${f.href}">${f.t} ${h.arrow}</a>`).join('\n          ')}
         </div>
       </div>
     </div>
