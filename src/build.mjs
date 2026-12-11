@@ -85,7 +85,7 @@ function cta(meta) {
   const href = c.interest ? `contact.html?interest=${c.interest}` : 'contact.html';
   return `
   <section class="cta-photo" aria-labelledby="cta-h">
-    <img src="assets/img/photos/${c.photo || 'contact-hero-bg'}.jpg" alt="" loading="lazy">
+    <img src="assets/img/photos/${c.photo || 'handshake'}.jpg" alt="" loading="lazy">
     <div class="wrap">
       <h2 id="cta-h">${c.h}</h2>
       <p>${c.p}</p>
@@ -196,13 +196,13 @@ ${footer()}
 }
 
 const BOB = 'Dr. Robert “Navy Bob” Roncska';
-const portraitHero = `<figure class="portrait reveal rise" style="--d:2">
-          <img src="assets/img/bob-portrait.jpg" width="880" height="880" alt="${BOB}, founder of Leading with Love" fetchpriority="high">
-          <figcaption class="name-tag">
-            <strong>${BOB}</strong>
-            <span>Founder &amp; CEO · Captain, U.S. Navy (Ret.)</span>
-          </figcaption>
-        </figure>`;
+const portraitHero = `<figure class="bleed" style="--pos:50% 22%;--ht-fade:.34">
+    <img src="assets/img/bob-portrait.jpg" width="880" height="880" alt="${BOB}, founder of Leading with Love" fetchpriority="high">
+    <figcaption class="name-tag">
+      <strong>${BOB}</strong>
+      <span>Founder &amp; CEO · Captain, U.S. Navy (Ret.)</span>
+    </figcaption>
+  </figure>`;
 
 const helpers = { arrow, out: out_ };
 

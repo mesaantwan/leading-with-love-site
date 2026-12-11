@@ -29,7 +29,32 @@ Styles are in `assets/site.css` and behaviour (menu, contact form, the stat bars
 
 ## Look
 
-Bold and simple: warm cream ground, one typeface (Instrument Sans, bold headings), navy `#0A1A3F` and the logo's red `#960A1E`, and big photographs. The photos in `assets/img/photos` come from the old leadingwithlove.com (all but its home banner). One pill button: red on cream, cream on navy.
+Bold and simple: warm cream ground, one typeface (Instrument Sans, bold headings), navy `#0A1A3F` and the logo's red `#960A1E`. Photos beside text fill their half of the screen; the edge facing the middle breaks into halftone dots that grow in when the photo comes into view (`assets/site.js`, the `.bleed` part). One pill button: red on cream, cream on navy.
+
+## Photos
+
+Bob's photos, the team headshots, the book covers and the client logos are the company's own. Everything in `assets/img/photos` is a real photograph from [Unsplash](https://unsplash.com/license), free for commercial use with no credit required:
+
+- `keynote.jpg`: https://images.unsplash.com/photo-1544531586-fde5298cdd40
+- `accelerator.jpg`: https://images.unsplash.com/photo-1653566031587-74f7d86a2e71
+- `academy.jpg`: https://images.unsplash.com/photo-1524178232363-1fb2b075b655
+- `programs.jpg`: https://images.unsplash.com/photo-1776039325185-8fd3d46af4e6
+- `healthcare.jpg`: https://images.unsplash.com/photo-1516841273335-e39b37888115
+- `healthcare-team.jpg`: https://images.unsplash.com/photo-1758691463203-cce9d415b2b5
+- `public-safety.jpg`: https://images.unsplash.com/photo-1786561710456-f7245faaf578
+- `business.jpg`: https://images.unsplash.com/photo-1714974528737-3e6c7e4d11af
+- `technology.jpg`: https://images.unsplash.com/photo-1572021335469-31706a17aaef
+- `government.jpg`: https://images.unsplash.com/photo-1580415742185-c068be2aaecd
+- `higher-education.jpg`: https://images.unsplash.com/photo-1623631484725-fef26b75b402
+- `trust.jpg`: https://images.unsplash.com/photo-1600880292089-90a7e086ee0c
+- `one-on-one.jpg`: https://images.unsplash.com/photo-1551836022-4c4c79ecde51
+- `who-we-serve.jpg`: https://images.unsplash.com/photo-1758691737543-09a1b2b715fa
+- `handshake.jpg`: https://images.unsplash.com/photo-1759310610325-2c7cb621e5e3
+- `conversation.jpg`: https://images.unsplash.com/photo-1573496546038-82f9c39f6365
+- `track-business.jpg`: https://images.unsplash.com/photo-1758518731706-be5d5230e5a5
+- `track-healthcare.jpg`: https://images.unsplash.com/photo-1666214280391-8ff5bd3c0bf0
+- `track-academics.jpg`: https://images.unsplash.com/photo-1760111085279-6c4b6d831acc
+- `track-public-safety.jpg`: https://images.unsplash.com/photo-1657160929797-4918e27b0678
 
 ## Going live on leadingwithlove.com
 

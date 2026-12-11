@@ -4,7 +4,7 @@
 export const industries = [
   {
     slug: 'healthcare',
-    photo: 'healthcare-hero',
+    photo: 'healthcare',
     short: 'Healthcare',
     name: 'Healthcare',
     navLine: 'High-reliability healthcare leadership',
@@ -41,7 +41,7 @@ export const industries = [
   },
   {
     slug: 'public-safety',
-    photo: 'law-enforcement-hero',
+    photo: 'public-safety',
     short: 'Public safety',
     name: 'Public Safety',
     navLine: 'Trust-centered leadership development',
@@ -78,7 +78,8 @@ export const industries = [
   },
   {
     slug: 'business',
-    photo: 'business-hero',
+    photo: 'business',
+    pos: '85% 50%',
     short: 'Business',
     name: 'Business Leaders',
     navLine: 'Purpose-driven leadership development',
@@ -117,7 +118,7 @@ export const industries = [
   },
   {
     slug: 'technology',
-    photo: 'technology-hero',
+    photo: 'technology',
     short: 'Technology',
     name: 'Technology & Digital',
     navLine: 'High-reliability leadership for tech teams',
@@ -154,7 +155,7 @@ export const industries = [
   },
   {
     slug: 'government',
-    photo: 'government-hero',
+    photo: 'government',
     short: 'Government',
     name: 'Government & Public Sector',
     navLine: 'Leadership for public service',
@@ -191,7 +192,7 @@ export const industries = [
   },
   {
     slug: 'academic',
-    photo: 'academic-institutions-hero',
+    photo: 'higher-education',
     short: 'Higher education',
     name: 'Academic Institutions',
     navLine: 'Leadership education for higher education',
@@ -240,9 +241,10 @@ const programCard = (f, h) => `<a class="pcard" href="${f.href}">
 // Healthcare, the main market, keeps a page of its own.
 export function renderHealthcare(i, h) {
   return `
-  <section class="page-hero" data-enter aria-labelledby="page-h">
-    <div class="wrap feature">
-      <div>
+  <section class="split right top text-first" data-enter aria-labelledby="page-h">
+    <figure class="bleed"><img src="assets/img/photos/${i.photo}.jpg" alt="" fetchpriority="high"></figure>
+    <div class="wrap">
+      <div class="split-text">
         <p class="eyebrow rise" style="--d:0">Healthcare</p>
         <h1 id="page-h" class="rise" style="--d:1">${i.h1}</h1>
         <p class="lede rise" style="--d:2">${i.lede}</p>
@@ -251,7 +253,6 @@ export function renderHealthcare(i, h) {
           <a class="btn btn-ghost" href="#programs">See the programs</a>
         </div>
       </div>
-      <figure class="photo tall rise" style="--d:2"><img src="assets/img/photos/${i.photo}.jpg" alt="" fetchpriority="high"></figure>
     </div>
   </section>
 
@@ -264,10 +265,10 @@ export function renderHealthcare(i, h) {
     </div>
   </section>
 
-  <section class="section" aria-labelledby="approach-h">
-    <div class="wrap feature flip">
-      <figure class="photo"><img src="assets/img/photos/academy-healthcare.jpg" alt="" loading="lazy"></figure>
-      <div>
+  <section class="split right" aria-labelledby="approach-h">
+    <figure class="bleed"><img src="assets/img/photos/healthcare-team.jpg" alt="" loading="lazy"></figure>
+    <div class="wrap">
+      <div class="split-text">
         <h2 id="approach-h">${i.approachH}</h2>
         <p class="lede">Leading with Love brings High-Reliability Organizing to frontline clinicians, leaders and teams, drawing on the U.S. Nuclear Navy: more than 75 years without a major safety event.</p>
         <ul class="names">
@@ -309,9 +310,10 @@ export function renderHealthcare(i, h) {
 // Public safety, business, technology, government and higher education share one page.
 export function renderSectors(list, h) {
   const hero = `
-  <section class="page-hero" data-enter aria-labelledby="page-h">
-    <div class="wrap feature">
-      <div>
+  <section class="split right top text-first" data-enter aria-labelledby="page-h">
+    <figure class="bleed" style="--pos:92% 50%"><img src="assets/img/photos/who-we-serve.jpg" alt="" fetchpriority="high"></figure>
+    <div class="wrap">
+      <div class="split-text">
         <p class="eyebrow rise" style="--d:0">Who we serve</p>
         <h1 id="page-h" class="rise" style="--d:1">Leadership that works in <em>every field.</em></h1>
         <p class="lede rise" style="--d:2">Trust and accountability matter wherever the pressure is high.</p>
@@ -320,14 +322,13 @@ export function renderSectors(list, h) {
           ${list.map((i) => `<a href="#${i.slug}">${i.short}</a>`).join('\n          ')}
         </nav>
       </div>
-      <figure class="photo rise" style="--d:2"><img src="assets/img/photos/team-collaboration-bg.jpg" alt="" fetchpriority="high"></figure>
     </div>
   </section>`;
   const sections = list.map((i, n) => `
-  <section class="section${n % 2 === 0 ? ' tint' : ''}" id="${i.slug}" aria-labelledby="${i.slug}-h">
-    <div class="wrap feature${n % 2 ? ' flip' : ''}">
-      <figure class="photo"><img src="assets/img/photos/${i.photo}.jpg" alt="" loading="lazy"></figure>
-      <div>
+  <section class="split${n % 2 ? ' right' : ''}${n % 2 === 0 ? ' tint' : ''}" id="${i.slug}" aria-labelledby="${i.slug}-h">
+    <figure class="bleed"${i.pos ? ` style="--pos:${i.pos}"` : ''}><img src="assets/img/photos/${i.photo}.jpg" alt="" loading="lazy"></figure>
+    <div class="wrap">
+      <div class="split-text">
         <p class="eyebrow">${i.short}</p>
         <h2 id="${i.slug}-h">${i.h1}</h2>
         <p class="lede">${i.lede}</p>
