@@ -66,10 +66,10 @@ The domain is registered at GoDaddy. Until these steps are done, the old Lovable
    - Point `www` (CNAME) to `<account>.github.io`.
    - Leave the `app` record (the Render app), the MX records (info@ mail) and the Resend mail records exactly as they are.
 3. Once GitHub shows the certificate is ready, turn on Enforce HTTPS.
-4. Remove the domain from Lovable and cancel that plan.
+4. Remove the domain from Lovable. Don't cancel the Lovable plan until the contact form's sender has moved off it (see Still to do).
 
 ## Still to do
 
 - Books: the Buy buttons go to Ballast Books. Switch them to the Square store when it's live.
-- Contact form: it opens the visitor's email app. It can post to the app's server, which already sends mail through Resend.
+- Contact form: it sends each request to `send-contact-email`, the function on the old Lovable site's Supabase project (Lovable Cloud) that the old form uses, so requests reach the same inbox as before. That function lives in the Lovable project: turning Lovable off stops the form. Before that, move it to the app's server, which already sends mail through Resend, and change `SENDER` in `assets/site.js`. If a send fails, the visitor is offered the request as a pre-filled email to info@leadingwithlove.com.
 - Have Navy Bob or Gail check the short module descriptions on the Programs page and the book summaries.

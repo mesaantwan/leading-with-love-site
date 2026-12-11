@@ -80,21 +80,21 @@
       <form class="form rise" style="--d:3" id="contact-form" novalidate aria-label="Request a consultation">
         <div class="field">
           <label for="f-name">Full name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="f-name-err">
           <p class="err" id="f-name-err" aria-live="polite"></p>
         </div>
         <div class="field">
           <label for="f-email">Work email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="255" required aria-describedby="f-email-err">
           <p class="err" id="f-email-err" aria-live="polite"></p>
         </div>
         <div class="field">
           <label for="f-org">Organization <span class="opt">(optional)</span></label>
-          <input id="f-org" name="org" type="text" autocomplete="organization">
+          <input id="f-org" name="org" type="text" autocomplete="organization" maxlength="150">
         </div>
         <div class="field">
           <label for="f-role">Your role <span class="opt">(optional)</span></label>
-          <input id="f-role" name="role" type="text" autocomplete="organization-title">
+          <input id="f-role" name="role" type="text" autocomplete="organization-title" maxlength="100">
         </div>
         <div class="field">
           <label for="f-interest">I’m interested in</label>
@@ -116,11 +116,12 @@
         </div>
         <div class="field full">
           <label for="f-msg">What’s going on with your leaders? <span class="opt">(optional)</span></label>
-          <textarea id="f-msg" name="message" rows="5"></textarea>
+          <textarea id="f-msg" name="message" rows="5" maxlength="1800"></textarea>
         </div>
+        <div class="trap" aria-hidden="true"><label for="f-site">Leave this empty</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="form-foot">
           <button class="btn btn-primary" type="submit">Send message <svg class="i-arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <p>Opens your email app with the message filled in.</p>
+          <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
         </div>
       </form>
     </div>

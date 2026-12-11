@@ -150,7 +150,7 @@
   }
 
   /* contact form: picks the program from the link that led here, checks the
-     fields, then hands the message to the visitor's own email app */
+     fields, then sends the request to the team (see send below) */
   const form = document.getElementById('contact-form');
   if (form) {
     const want = new URLSearchParams(location.search).get('interest');
@@ -170,22 +170,86 @@
         if (!ok && !first) first = f;
       });
       if (first) { first.focus(); return; }
+      if (sending) return;
       const d = new FormData(form);
+      const name = String(d.get('name')).trim();
       const interest = select ? select.options[select.selectedIndex].text : '';
-      const body = [
-        'Name: ' + d.get('name'),
-        'Email: ' + d.get('email'),
-        'Organization: ' + (d.get('org') || '-'),
-        'Role: ' + (d.get('role') || '-'),
+      const message = [
         'Interested in: ' + interest,
+        'Role: ' + (String(d.get('role') || '').trim() || '-'),
         'Timing: ' + d.get('when'),
         '',
-        d.get('message') || ''
+        String(d.get('message') || '').trim() || '(No message)'
       ].join('\n');
-      location.href = 'mailto:info@leadingwithlove.com?subject=' +
-        encodeURIComponent('Consultation request from ' + d.get('name')) +
-        '&body=' + encodeURIComponent(body);
+      // a bot filled the hidden field: act as if it went, send nothing
+      if (String(d.get('site') || '')) { done(name); return; }
+      send({
+        fullName: name,
+        email: String(d.get('email')).trim(),
+        phone: '',
+        organization: String(d.get('org') || '').trim(),
+        interest: INTEREST[select ? select.value : ''] || 'Something Else',
+        message
+      }, name, message);
     });
+
+    /* Requests go to the same sender the old site uses: the
+       send-contact-email function on its Supabase project, which emails the
+       team. The key below is the project's public key, already shipped in
+       the old site's own code; it can only call what the public may call. */
+    const SENDER = 'https://tagnwpxqeebktlcjtpnc.supabase.co/functions/v1/send-contact-email';
+    const PUBLIC_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRhZ253cHhxZWVia3RsY2p0cG5jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg0MDE4NjYsImV4cCI6MjA4Mzk3Nzg2Nn0.xBp9lsJArnABbw9k9I4xhYTB2isOb3IJ13ijs6Y-BKc';
+    // the old form's choices; anything else goes in the message
+    const INTEREST = { keynote: 'Keynote Speaking', accelerator: 'Workshop' };
+    const button = form.querySelector('button[type="submit"]');
+    const status = document.getElementById('f-status');
+    let sending = false;
+
+    async function send(payload, name, message) {
+      sending = true;
+      button.setAttribute('aria-busy', 'true');
+      status.className = 'form-status';
+      status.textContent = 'Sending…';
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 20000);
+      try {
+        const res = await fetch(SENDER, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: PUBLIC_KEY, Authorization: 'Bearer ' + PUBLIC_KEY },
+          body: JSON.stringify(payload),
+          signal: stop.signal
+        });
+        if (!res.ok) throw new Error('status ' + res.status);
+        done(name);
+      } catch (err) {
+        // the request did not go: say so, and offer email with it filled in
+        const mail = 'mailto:info@leadingwithlove.com?subject=' +
+          encodeURIComponent('Consultation request from ' + name) +
+          '&body=' + encodeURIComponent('Organization: ' + (payload.organization || '-') + '\n' + message);
+        status.className = 'form-status is-error';
+        status.innerHTML = 'Your message didn’t send. Please try again, or <a href="' + mail + '">email it to us instead</a>.';
+        status.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      } finally {
+        clearTimeout(timer);
+        sending = false;
+        button.removeAttribute('aria-busy');
+      }
+    }
+
+    function done(name) {
+      const first = name.split(/\s+/)[0];
+      const box = document.createElement('div');
+      box.className = 'form-done';
+      box.tabIndex = -1;
+      const h = document.createElement('h2');
+      h.textContent = 'Thanks, ' + first + '.';
+      const p = document.createElement('p');
+      p.textContent = 'Your request is with the team. Someone will reply within 24 to 48 hours.';
+      box.append(h, p);
+      form.replaceChildren(box);
+      form.setAttribute('aria-label', 'Request sent');
+      box.focus();
+    }
     form.querySelectorAll('[required]').forEach((f) => f.addEventListener('input', () => {
       if (f.getAttribute('aria-invalid') === 'true' && f.checkValidity()) {
         f.setAttribute('aria-invalid', 'false');

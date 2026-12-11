@@ -297,6 +297,15 @@ body.menu-open{overflow:hidden}
 .err:empty{display:none}
 .form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:4px}
 .form-foot p{font-size:14px;color:var(--ink-2)}
+.form-status:empty{display:none}
+.form-status.is-error{color:var(--red);font-weight:600}
+.form-status a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.form button[aria-busy="true"]{opacity:.7;cursor:progress}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-done{grid-column:1/-1;padding-block:clamp(24px,4vw,56px)}
+.form-done:focus{outline:none}
+.form-done h2{font-size:clamp(1.9rem,3vw,2.6rem);margin-bottom:12px}
+.form-done p{color:var(--ink-2);max-width:42ch}
 
 /* ---------- legal pages ---------- */
 .legal-wrap{max-width:780px}
