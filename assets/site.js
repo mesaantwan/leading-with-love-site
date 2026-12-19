@@ -162,11 +162,11 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       let first = null;
-      form.querySelectorAll('[required]').forEach((f) => {
+      form.querySelectorAll('[required], [pattern]').forEach((f) => {
         const ok = f.checkValidity();
         const err = document.getElementById(f.id + '-err');
         f.setAttribute('aria-invalid', String(!ok));
-        err.textContent = ok ? '' : (f.validity.valueMissing ? 'Please fill this in.' : 'Please enter a valid email address.');
+        err.textContent = ok ? '' : (f.validity.valueMissing ? 'Please fill this in.' : f.type === 'tel' ? 'Please enter a valid phone number.' : 'Please enter a valid email address.');
         if (!ok && !first) first = f;
       });
       if (first) { first.focus(); return; }
@@ -186,7 +186,7 @@
       send({
         fullName: name,
         email: String(d.get('email')).trim(),
-        phone: '',
+        phone: String(d.get('phone') || '').trim(),
         organization: String(d.get('org') || '').trim(),
         interest: INTEREST[select ? select.value : ''] || 'Something Else',
         message
@@ -200,7 +200,7 @@
     const SENDER = 'https://tagnwpxqeebktlcjtpnc.supabase.co/functions/v1/send-contact-email';
     const PUBLIC_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRhZ253cHhxZWVia3RsY2p0cG5jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg0MDE4NjYsImV4cCI6MjA4Mzk3Nzg2Nn0.xBp9lsJArnABbw9k9I4xhYTB2isOb3IJ13ijs6Y-BKc';
     // the old form's choices; anything else goes in the message
-    const INTEREST = { keynote: 'Keynote Speaking', accelerator: 'Workshop' };
+    const INTEREST = { keynote: 'Keynote Speaking', accelerator: 'Workshop', coaching: 'Coaching' };
     const button = form.querySelector('button[type="submit"]');
     const status = document.getElementById('f-status');
     let sending = false;
@@ -225,7 +225,7 @@
         // the request did not go: say so, and offer email with it filled in
         const mail = 'mailto:info@leadingwithlove.com?subject=' +
           encodeURIComponent('Consultation request from ' + name) +
-          '&body=' + encodeURIComponent('Organization: ' + (payload.organization || '-') + '\n' + message);
+          '&body=' + encodeURIComponent('Organization: ' + (payload.organization || '-') + '\nPhone: ' + (payload.phone || '-') + '\n' + message);
         status.className = 'form-status is-error';
         status.innerHTML = 'Your message didn’t send. Please try again, or <a href="' + mail + '">email it to us instead</a>.';
         status.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -250,7 +250,7 @@
       form.setAttribute('aria-label', 'Request sent');
       box.focus();
     }
-    form.querySelectorAll('[required]').forEach((f) => f.addEventListener('input', () => {
+    form.querySelectorAll('[required], [pattern]').forEach((f) => f.addEventListener('input', () => {
       if (f.getAttribute('aria-invalid') === 'true' && f.checkValidity()) {
         f.setAttribute('aria-invalid', 'false');
         document.getElementById(f.id + '-err').textContent = '';

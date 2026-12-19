@@ -72,4 +72,6 @@ The domain is registered at GoDaddy. Until these steps are done, the old Lovable
 
 - Books: the Buy buttons go to Ballast Books. Switch them to the Square store when it's live.
 - Contact form: it sends each request to `send-contact-email`, the function on the old Lovable site's Supabase project (Lovable Cloud) that the old form uses, so requests reach the same inbox as before. That function lives in the Lovable project: turning Lovable off stops the form. Before that, move it to the app's server, which already sends mail through Resend, and change `SENDER` in `assets/site.js`. If a send fails, the visitor is offered the request as a pre-filled email to info@leadingwithlove.com.
+- Conference sign-up: the old site's `/aacn-2026` page posts to Capsule, the company's CRM, but on 19 Dec 2026 Capsule refused its form key (401, the same answer a made-up key gets). The new page is ready on the `conference-signup` branch and needs a working key (Capsule: Account Settings, Website Contact Form, Settings, Advanced Options).
+- Booking link: the old site's "Schedule a Strategy Call" button opens an Outlook booking page that says the link is not valid (seen 19 Dec 2026). The new site sends people to the contact form until there is a working link.
 - Have Navy Bob or Gail check the short module descriptions on the Programs page and the book summaries.
