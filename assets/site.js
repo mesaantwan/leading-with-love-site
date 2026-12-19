@@ -43,13 +43,17 @@
   }
 
   /* photographs that fill their half of the screen: the edge facing the middle of the
-     screen dissolves into halftone dots, smaller the closer they get to the middle. When a
+     screen dissolves into halftone dots, smaller the closer they get to the middle. It stops
+     at both ends before anything turns into specks: no tiny dots trailing into the page, no
+     tiny gaps scattered into the photograph. When a
      photograph first comes into view its dots grow in, from the outer edge inward. Drawn on
      a canvas over the <img>, which stays for its alt text and as the no-script fallback. */
   const bleeds = document.querySelectorAll('.bleed');
   if (bleeds.length && 'IntersectionObserver' in window && window.CanvasRenderingContext2D) {
     const CELL = 10;      // CSS pixels between dot centres
     const FADE = 0.45;    // share of the photo, from its inner edge, that turns to dots (--ht-fade overrides)
+    const MIN = 2;        // smallest dot, as a radius: past this the photo simply ends
+    const MAX = CELL / 2; // dots that touch: past this the gaps are specks, so the photo is solid
     const SPREAD = 0.55;  // how far behind the outer edge the inner dots start growing
     const DUR = 1500;     // ms for the whole growth
     const ease = (x) => 1 - Math.pow(1 - x, 3);
@@ -96,24 +100,27 @@
         const across = horiz ? h : w;
         const rowStep = CELL * 0.866;          // staggered rows: a triangle grid
         const closed = CELL * 0.6;             // radius at which neighbouring dots close up
-        let row = 0;
+        let row = 0, solid = false;
         for (let u = rowStep / 2; u < len + rowStep; u += rowStep, row++) {
           const p = u / len;                              // 0 at the inner edge, 1 at the outer edge
-          const shape = smooth(p / fade);                 // final size: none at the middle, full past the fade
+          const size = closed * 1.12 * smooth(p / fade);  // final size: none at the middle, full past the fade
+          if (size < MIN) continue;
           const lp = Math.min(1, Math.max(0, (t * (1 + SPREAD) - (1 - p)) / SPREAD));
-          const r = closed * 1.12 * shape * ease(lp);
+          let r = (size > MAX ? closed * 1.12 : size) * ease(lp);
           if (r < 0.35) continue;
           const at = side === 'left' ? w - u : side === 'right' ? u : side === 'bottom' ? h - u : u;
-          if (r >= closed) {                              // dots have merged: fill the whole row
-            if (horiz) ctx.rect(at - rowStep / 2 - 0.5, 0, rowStep + 1, h);
-            else ctx.rect(0, at - rowStep / 2 - 0.5, w, rowStep + 1);
-            continue;
+          if (r > MAX) {                                  // dots have merged: the photo is solid from here out
+            const from = side === 'left' || side === 'bottom' ? 0 : at, to = side === 'left' || side === 'bottom' ? at : len;
+            if (horiz) ctx.rect(from, 0, to - from, h);
+            else ctx.rect(0, from, w, to - from);
+            r = MAX; solid = true;                        // one last row of touching dots rounds off its edge
           }
           for (let v = (row % 2) * CELL / 2; v < across + CELL; v += CELL) {
             const x = horiz ? at : v, y = horiz ? v : at;
             ctx.moveTo(x + r, y);
             ctx.arc(x, y, r, 0, Math.PI * 2);
           }
+          if (solid) break;
         }
         ctx.fill();
       };
