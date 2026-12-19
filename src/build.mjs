@@ -38,7 +38,7 @@ const favicon = 'data:image/svg+xml,' + encodeURIComponent(
 
 const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="mark" viewBox="${VIEWBOX}"><path fill="#960A1E" d="${MARK_HEART}"/><path fill="#032D88" d="${MARK_ANCHOR}"/></symbol>
-  <symbol id="mark-light" viewBox="${VIEWBOX}"><path fill="#F2909C" d="${MARK_HEART}"/><path fill="#F3EEE4" d="${MARK_ANCHOR}"/></symbol>
+  <symbol id="mark-light" viewBox="${VIEWBOX}"><path fill="#E81937" d="${MARK_HEART}"/><path fill="#F3EEE4" d="${MARK_ANCHOR}"/></symbol>
   <symbol id="arrow" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="out" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>`;

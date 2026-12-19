@@ -29,7 +29,7 @@ Styles are in `assets/site.css` and behaviour (menu, contact form, the stat bars
 
 ## Look
 
-Bold and simple: warm cream ground, one typeface (Instrument Sans, bold headings), navy `#0A1A3F` and the logo's red `#960A1E`. Photos beside text fill their half of the screen; the edge facing the middle breaks into halftone dots that grow in when the photo comes into view (`assets/site.js`, the `.bleed` part). One pill button: red on cream, cream on navy.
+Bold and simple: warm cream ground, one typeface (Instrument Sans, bold headings), navy `#0A1A3F` and the logo's red `#960A1E`. Photos beside text fill their half of the screen; the edge facing the middle breaks into halftone dots that grow in when the photo comes into view (`assets/site.js`, the `.bleed` part). One pill button: red on cream, cream on navy. On navy the red is a brighter version, `#E81937`, because `#960A1E` is too dark to read there.
 
 ## Photos
 
